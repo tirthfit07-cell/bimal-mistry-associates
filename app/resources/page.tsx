@@ -1,0 +1,60 @@
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
+import { ResourceCard } from "@/components/sections/ResourceCard";
+import { Container } from "@/components/ui/Container";
+import { GoldDivider } from "@/components/ui/GoldDivider";
+import { getContent } from "@/content/site";
+import { buildPageMetadata } from "@/lib/metadata";
+
+const content = getContent("en");
+
+export const metadata = buildPageMetadata({
+  title: "Resources & Checklists",
+  description:
+    "Downloadable ITR, GST, business accounting, loan documentation checklists, and client information form from Bimal Mistry & Associates.",
+  path: "/resources",
+});
+
+export default function ResourcesPage() {
+  const { resourcesPage } = content;
+
+  return (
+    <>
+      <section className="bg-[#151515] py-16 text-[#EDE6D6] sm:py-20">
+        <Container>
+          <Breadcrumbs
+            dark
+            items={[{ label: "Home", href: "/" }, { label: "Resources" }]}
+          />
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C6A15B]">
+            {resourcesPage.eyebrow}
+          </p>
+          <h1 className="mt-3 font-serif text-3xl font-semibold text-[#EDE6D6] sm:text-4xl">
+            {resourcesPage.heading}
+          </h1>
+          <GoldDivider className="mt-6" />
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#C4BCA9]">
+            {resourcesPage.description}
+          </p>
+        </Container>
+      </section>
+
+      <section className="bg-[#F7F5F0] py-16 sm:py-20">
+        <Container>
+          <div className="mb-8 rounded-sm border border-[#C6A15B]/50 bg-[#FFFFFF] px-5 py-4 text-xs leading-relaxed text-[#4A4A4A] sm:text-sm">
+            {resourcesPage.placeholderBanner}
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {resourcesPage.items.map((resource) => (
+              <ResourceCard
+                key={resource.id}
+                resource={resource}
+                downloadLabel={resourcesPage.downloadLabel}
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
